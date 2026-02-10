@@ -1,0 +1,19 @@
+{
+  "name": "soultalk",
+  "version": "1.0.0",
+  "description": "Foundation for SoulTalk, a peer-support mental health platform.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "mental-health",
+    "peer-support",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
