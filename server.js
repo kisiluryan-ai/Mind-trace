@@ -1,15 +1,38 @@
 const express = require('express');
-const { APP_NAME, PORT, PUBLIC_DIR } = require('./src/config/constants');
-const webRoutes = require('./src/routes/web');
-const apiRoutes = require('./src/routes/api');
+const path = require('path');
 
 const app = express();
+const PORT = process.env.PORT || 3000;
 
-app.use(express.json());
-app.use(express.static(PUBLIC_DIR));
-app.use('/api/v1', apiRoutes);
-app.use(webRoutes);
+const publicDir = path.join(__dirname, 'public');
+const pagesDir = path.join(publicDir, 'pages');
+
+app.use(express.static(publicDir));
+
+app.get('/', (req, res) => {
+  res.sendFile(path.join(pagesDir, 'home.html'));
+});
+
+app.get('/support-groups', (req, res) => {
+  res.sendFile(path.join(pagesDir, 'support-groups.html'));
+});
+
+app.get('/community-guidelines', (req, res) => {
+  res.sendFile(path.join(pagesDir, 'community-guidelines.html'));
+});
+
+app.get('/crisis-resources', (req, res) => {
+  res.sendFile(path.join(pagesDir, 'crisis-resources.html'));
+});
+
+app.get('/api/status', (req, res) => {
+  res.json({
+    app: 'SoulTalk',
+    backend: 'online',
+    database: 'not-configured-yet'
+  });
+});
 
 app.listen(PORT, () => {
-  console.log(`${APP_NAME} server running on http://localhost:${PORT}`);
+  console.log(`SoulTalk server running on http://localhost:${PORT}`);
 });
